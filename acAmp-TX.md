@@ -39,7 +39,8 @@ bit[8]  Not deciphered
   
 High nybble  
 bit[7] Always on  
-bit[6], bit[5], bit[4] Fan Speed. Translates as a binary number from 0-7; Anything greater than 6 = off. For 0-6 add 1 and this equals the fan speed.  
+bit[6]-bit[4] Fan Speed. Translates as a binary number from 0-7;  
+Anything greater than 6 = Off. For values 0-6, add 1 and this equals the fan speed.  
   
 Low nybble  
 bit[3]-bit[0] a binary number, the middle character of the temp seven segment display.  
@@ -70,8 +71,8 @@ bit[4] Always off
 
 Low nybble  
 bit[3] Air Source fresh\recirc Icon and related LED’s  
-bit[2] Demist icon, overrides the mode down\foot arrow icon when necessary  
-bit[1], bit[0] Mode Icons, the demist icon is also dependent on bit[6]   
+bit[2] Demist icon. Overrides the mode down\foot arrow icon when necessary  
+bit[1]-bit[0] Mode Icons. The demist icon is also dependent on bit[6]   
    
    
 ### Byte[5]
