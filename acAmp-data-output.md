@@ -1,12 +1,13 @@
-The A\C amplifier returns a continuous stream of 6 x 9bit byte messages, with about 6mS between these transmissions.  
-We do not wait for as full message, instead looping until we have all 6 bytes, then if there is a change they are processed.  
+The A\C amplifier returns a continuous messages stream of 6 x 9bit bytes, with about 6mS between these transmissions.  
+We do not wait for as full message, instead looping until we have all 6 bytes;  
+Then if there has been any change in data the message is processed.  
 As there is no end of message deliminator we look for known start of message values and reset\reindex when they are encountered,  
 then we assume the message is complete at byte 6.
 
 The data is more\less separated into nybbles based on functionality,  
-but there are exceptions and I have not reliably translated all data changes.  
-The icons appear to be on a bit basis with some of this not being necessary, as we can draw some logical conclusions during processing.  
-Note: The last byte is crc\checksum, it is not deciphered and we do not currently utilize it.  
+but there are exceptions and I have not reliably translated all bit changes.  
+The icons appear to be on a bit basis, with some of this not being necessary, as we can draw a number of logical conclusions during processing.  
+Note: The last byte is crc\checksum, it is not deciphered and not currently utilized.  
 
 ### Byte[0]  
 ***1 0000 0000***   1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000 1 0000 0000   
