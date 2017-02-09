@@ -1,10 +1,12 @@
 The hardware controls send the acAmp a continuous message stream of 5 x 9bit bytes.  
-The default message -no controls activated. 
-0x104, 0x180, 0x180, 0x180, 0x0FC  
+The default message is no controls activated. 
+  
+0x104, 0x180, 0x180, 0x180, 0x0FC    
+
 The last byte is crc or check sum and has not been deciphered, so values are currently hard coded.  
 We control the cycle interval and it is currently set to approx 6 mS by acAmpTxWaitTime.  
 This time delay does not appear critical, but above 25mS any quick backwards\forwards rotations of encoders may be lost;  
-Also 6mS is similar to the acAmp TX cycle time. 
+Also 6mS is similar timeframe to the acAmp TX cycle time. 
   
 ### Rotary encoders 
 Fan Up:      0x104, 0x180, 0x180, 0x090, 0x1EC  
