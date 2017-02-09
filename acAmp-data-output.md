@@ -7,6 +7,16 @@ then we assume the message is complete at byte 6.
 The data is more\less separated into nybbles based on functionality,  
 but there are exceptions and I have not reliably translated all bit changes.  
 The icons appear to be on a bit basis, with some of this not being necessary, as we can draw a number of logical conclusions during processing.  
+ 
+Byte 0 indicates the on\off state and the Normal\AMB function  
+Off = 0x00F  
+On = 0x10D  
+AMB = 0x10E  
+
+For other bytes the ‘off’ state is 0x0FF – 0 1111 1111  
+As a result during acAmp power up some icons (mainly mode) can flicker and to prevent this we reference Byte[4],  
+with a value of 0xFF flagging the acAmp as off.  
+
 Note: The last byte is crc\checksum, it is not deciphered and not currently utilized.  
 
 ### Byte[0]  
