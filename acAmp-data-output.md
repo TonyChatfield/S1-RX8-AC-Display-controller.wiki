@@ -14,8 +14,7 @@ On = 0x10D
 AMB = 0x10E  
 
 For other bytes the ‘off’ state is 0x0FF – 0 1111 1111  
-As a result during acAmp power up some icons (mainly mode) can flicker and to prevent this we reference Byte[4],  
-with a value of 0xFF flagging the acAmp as off.  
+As a result during acAmp power up some icons (mainly mode) can flicker and to prevent this we reference Byte[4], with a value of 0xFF flagging the acAmp as off.  
 
 Note: The last byte is crc\checksum, it is not deciphered and not currently utilized.  
 
