@@ -8,5 +8,5 @@ http://forum.arduino.cc/index.php?topic=91377.0
 The files for Arduino IDE 1.6.9 (they work for me on 1.6.7)  
 http://gammon.com.au/Arduino/HardwareSerial9bit.zip  
 
-For a standard windows install the files are probably found  
+For a standard windows install these files are probably found  
 User\AppData\Local\Arduino15\packages\arduino\hardware\avr\1.6.XX\cores\arduino
