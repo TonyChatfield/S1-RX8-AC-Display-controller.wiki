@@ -1,7 +1,7 @@
 Connectors on the switch panel look to be Hirose DF11-14-DS-2C.  
 The budget conscious should able to purchase crimp pins and reuse the housings, or alternately just cut and extend the existing wiring.  
 Pin 1 is the top right of each connector (as they are angled it's the very top pin), there is also numbering on the sockets.  
-The Arduino pin configuration means you could use a piece of ribbon cable down each side of a connector, without ending in a twisted mess. The cables are colored in pairs and the wiring diagram matches.  
+The Arduino pin configuration means you could use a piece of ribbon cable down each side of a connector, without ending in a twisted mess. The cables are colored in pairs and reflected in the list below.  
 
 ![switch_panel](https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/switch_panel.jpg)  
   
