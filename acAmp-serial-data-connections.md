@@ -9,7 +9,7 @@ For testing I cut the wires an about 30mm above the center panel console connect
 Alternatively for static testing you could unplug G1-10 and connect pins I & J with a few Arduino style male\female jumper cables. 
   
 ### Testing\data monitoring  
-![Test circuit]( https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/test_circuit.jpg )  
+ 
   
 ### Real world use  
 For normal operation you need to ensure an inverted signal and I will be using a 74HC14.  
