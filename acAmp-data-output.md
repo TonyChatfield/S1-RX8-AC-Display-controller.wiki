@@ -1,7 +1,7 @@
 The A\C amplifier returns a continuous messages stream of 6 x 9bit bytes, with about 6mS between these transmissions.  
 We do not wait for as full message, instead looping until we have all 6 bytes;  
 Then if there has been any change in data the message is processed.  
-As there is no end of message deliminator we look for known start of message values and reset\reindex when they are encountered,  
+As there is no end of message delineator we look for known start of message values and reset\re-index when they are encountered,  
 then we assume the message is complete at byte 6.
 
 The data is more\less separated into nybbles based on functionality,  
