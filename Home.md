@@ -1,5 +1,3 @@
-Welcome to the S1-RX8-AC-Display-controller wiki!  
-  
 This is currently a Beta\test release.
 
 This project is intended to be a DIY solution for RX8 A\C and display control without the OEM head unit.
@@ -16,7 +14,7 @@ If anyone with Android skills wants to better humanity with a small simple backg
 * The LCD functions are basic and at some time will be improved.  
 
 * A dimming solution is still required for both the display back light and the switch module background LED's.
-Once there is a dimming solution I will provide details for PCB pcb or arduino prototype board to hold the dimmer control, LCD voltage regulator, inverter\buffer and any loose +5 and gnd connections.  
+Once there is a dimming solution I will provide details for PCB pcb or Arduino prototype board to hold the dimmer control, LCD voltage regulator, inverter\buffer and any loose +5 and gnd connections.  
   
 * Currently clock can only be updated via IDE or upload, this will be made available via configMenu.
 
