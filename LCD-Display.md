@@ -15,7 +15,7 @@ The 12 main text characters on the display are via DDRAM addresses 0x80 to 0x8B.
 You populate these from the NJU6623’s CGROM character map, or make your own symbols via the CGRAM Matrix – it’s pretty standard LCD type functionality.  
   
 Writing data to any 'RAM' address requires a 41.38 microSecond delay immediately after the transfer is completed.
-For a full display refresh this costs us 1.470 milliSeconds (35 x 42), but without the delays RAM transfers are erratic and unpredictable.
+For a full display refresh this costs nearly 1.5 milliSeconds, but without the delays RAM transfers are erratic and unpredictable.
     
 ### Icons  
 The icons and the (clock) minute 7segments are driven by a matrix arrangement from addresses 0x90 to 0x9D.  
