@@ -5,7 +5,7 @@ I believe the processor used by the RX8 display is a NJU6623 from New Japan Radi
 Behavior is much like any standard LCD, but it is not exactly the same so read the data sheet carefully.
 There are 2 pins for controlling display function(s) RS (mode0) and AC mode(1).  
   
-Connectivity is a standard SPI interface 9600 (the rx8 speed), MSBfrist, SPI_Mode3.  
+Connectivity is a standard SPI interface, MSBfrist, SPI_Mode3.  
 Testing the display I have found it stable on the bench with the SPI speed set at 10Meg and it did run faster, but speeds above 10Meg did not result in any overall reduction in Arduino processing time.  
   
 There are 3 separate methods employed to drive the Chars, Icons and (7)Segments.    
@@ -25,6 +25,23 @@ To turn on the first icon write 0x01 only, the second 0x02, the third 0x04, icon
 If an icon is on and you update the address but do not rewrite it as on, it will be turned off.  
 So if you had all 5 icons at 0x92 on and you then wrote 0x02 to the address; icons 1,3,4,5 would be turned off, icon 2 would remain on.  
 You may also find you need to write 0x00 to all 0x9* addresses during your power-on sequence to ensure all icons are all initially off.  
+
+Position\Register 0x01,0x02,0x04,0x08,0x10  
+Icon90; mM R/H lower, mM lower, fullstop between Minutes, Mm R/H lower, Mn lower  
+Icon91; mM L/H upper, mM Upper, mM R/H upper, mM center, L/H vertical divider  
+Icon92; Mm L/H upper, Mn upper, Mm R/H upper, Mm center, mM L/H lower  
+Icon93; not used, not used, HH:MM Divider, Mm L/H lower, CD IN  
+Icon94; not used, not used, not used, not used, MD IN  
+Icon95; Dolby Logo, not used, not used, not used, ST  
+Icon96; AF, AMB, Thermo symbol, degF, degC  
+Icon97; Car logo (aircon), PTY, fresh air Arrow, recirculate Arrow, AUTO  
+Icon98; fan4, RPT, fan5, A\C, ECO  
+Icon99; not used, Fan base, fan1, fan2, fan3  
+Icon9A; Auto-M, TP, TA, RDM, Full Stop between DDRAM #10 & #11  
+Icon9B; not used, fan7, not used, R/H vertical divider, Full Stop between DDRAM #11 & #12  
+Icon9C; Seated Man, Front Demist, Down\Feet Arrow, not used, not used  
+Icon9D; not used, Temp Decimal, Face Arrow, fan6, mid display colon
+  
   
 ### Seven Segment  
 The (clock) 2 x Hour 7segment displays and (temp) 3 x 7segment displays are driven by the DDRAM addresses 0x8C and 0x8D  
@@ -32,15 +49,15 @@ Note: these 2 DDRAM addresses are part of the main character display, but are ef
 The ‘on’ segments are set by creating a CGRAM custom char and copying it to the appropriate DDRAM address - basically you are creating a map which represents the active\on segments within the 7segment displays.  
 This utilizes 1 matrix column per character, with the 7 individual segments of the character controlled by the 7 rows of the matrix (rows 0-6).  
 The 7segments map as;  
-Hh = DDRAM address 0x8C, driven by CGRAM column 0x10  
-hH = DDRAM address 0x8C, driven by CGRAM column 0x08  
-Tmp = DDRAM address 0x8D, driven by CGRAM column 0x04  
-tMp = DDRAM address 0x8D, driven by CGRAM column 0x02  
-tmP = DDRAM address 0x8C, driven by CGRAM column 0x01
+**H**h = DDRAM address 0x8C, driven by CGRAM column 0x10  
+h**H** = DDRAM address 0x8C, driven by CGRAM column 0x08  
+**T**mp = DDRAM address 0x8D, driven by CGRAM column 0x04  
+t**M**p = DDRAM address 0x8D, driven by CGRAM column 0x02  
+tm**P** = DDRAM address 0x8C, driven by CGRAM column 0x01
 As each of the 7segment display characters references a separate column in the matrix, you could utilize 1 CGRAM char map for all 5 of the 7segment displays, by copying the char map to both 0x8C and 0x8D.  
 EG; For the ‘hours’ (Hh & hH) segments to read 11, a CGRAM character is created with the column 0x10 row2 and row5 set on, and 0x08 row2 and row5 set on.  
 This CGRAM custom character is then written to the (unseen) display address of 0x8C.  
-Remember that the right hand 7segement temp (tmP) display is also driven by address 0x8C, so the above action would result in this 7segement being off.  
+Remember that the right hand 7segement temp (tm**P**) display is also driven by address 0x8C, so the above action would result in this 7segement being off.  
 If you then wanted to change either of the hour values you would write a new matrix map into a CGRAM address space and then update the display by copying this CGRAM custom char to the DDRAM address.  
   
 
