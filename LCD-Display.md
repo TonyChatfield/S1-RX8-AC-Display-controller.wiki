@@ -2,7 +2,7 @@ I believe the processor used by the RX8 display is a NJU6623 from New Japan Radi
 15-CHARACTER 1-LINE DOT MATRIX LCD CONTROLLER DRIVER with OUTPUT PORT  
 [dataSheet](http://pdf.datasheetcatalog.com/datasheets/1150/455239_DS.pdf)  
   
-Behavior is much like any standard LCD, but it is not exactly the same so read the data sheet carefully.
+Behaviour is much like any standard LCD, but it is not exactly the same so read the data sheet carefully.
 There are 2 pins for controlling display function(s) RS (mode0) and AC mode(1).  
   
 Connectivity is a standard SPI interface, MSBfrist, SPI_Mode3.  
