@@ -14,7 +14,7 @@ Grounding a logic analyser may also cause unexpected results (at least if it's a
  ![buffered_test_circuit](https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/buffered_test_circuit.jpg)
   
 ### Real world use  
-For normal operation you need to ensure an inverted signal and I will be using a 74HC14.  
-Only the acAmp Tx circuit (pin G1-01 R) needs to be pulled high, as the head unit TX has been replaced by the Arduino.  
+For normal operation you need to ensure an inverted signal...... hello again 74HC14.  
+Only the acAmp Tx circuit (pin G1-01 R) needs to be pulled high, as the sensitive head unit TX is replaced by the Arduino.  
   
 ![Normal circuit](https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/standard_circuit.jpg)
