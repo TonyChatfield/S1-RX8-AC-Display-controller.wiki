@@ -1,9 +1,9 @@
 This is currently a Beta\test release.
 
-This project is intended to be a DIY option for RX8 A\C and display control without the OEM head unit. This may also be compatible with early 2000’s Mazda 3/6?  
+This project is intended to be a DIY option for RX8 A\C and display control - so you can replace the OEM head unit. This may also be compatible with early 2000’s Mazda 3/6?  
 The OEM and existing commercial products do little other than update the display continuously and the aim of this project is a solution that updates the display when needed, leaving plenty of capacity for 'special things' of your own.  
 The code requires an Arduino Mega 2560, it may run on a Due but it utilities port manipulation to minimize processing delay and so may not be a direct replacement?  
-The Arduino IDE allows separate tab's which makes it easy to manage\group code, if your IDE doesn't allow for tab's just paste the files together, as long as file 1 is at the top.
+The Arduino IDE allows separate tab's which makes it easy to manage\group code, if your IDE doesn't allow for tab's just paste the files together, as long as the content of the 1st file is at the top.
 
   
 If anyone with Android skills would like to make the world a better place, a small simple background app that will send us 'Now playing' metadata and Time (in local format) at ACTION_TIME_TICK, would be very very nice.
