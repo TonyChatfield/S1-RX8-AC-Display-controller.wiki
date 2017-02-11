@@ -6,7 +6,9 @@ You could also buffer (and invert) with a couple of Adruino digital pins and han
 But don't be tempted to do any more within your loop than the digital pin read\writes, as the time it tasks for a serial print to the console will result in invalid data reads.  
 As you have inverted the signal (for measurement) you need to invert again for your return feed.  
 For testing I cut the wires an about 30mm above the center panel console connector (G1-10) and extended them for easy access.  
-Alternatively for static testing you could unplug G1-10 and connect pins I & J with a few Arduino style male\female jumper cables. 
+Alternatively for static testing you could unplug G1-10 and connect pins I & J with a few Arduino style male\female jumper cables.  
+Don't forget to tie the Arduino 0v to vehicle ground.  
+Grounding logic analyser may also cause unexpected results (at least if it's a cheap one)
   
 ### Testing\data monitoring  
  ![buffered_test_circuit](https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/buffered_test_circuit.jpg)
