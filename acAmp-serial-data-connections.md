@@ -8,7 +8,7 @@ As you have inverted the signal (for measurement) you need to invert again for y
 For testing I cut the wires an about 30mm above the center panel console connector (G1-10) and extended them for easy access.  
 Alternatively for static testing you could unplug G1-10 and connect pins I & J with a few Arduino style male\female jumper cables.  
 Don't forget to tie the Arduino 0v to vehicle ground.  
-Grounding logic analyser may also cause unexpected results (at least if it's a cheap one).
+Grounding a logic analyser may also cause unexpected results (at least if it's a cheap one).
   
 ### Testing\data monitoring  
  ![buffered_test_circuit](https://github.com/TonyChatfield/S1-RX8-AC-Display-controller/blob/master/wiki_images/buffered_test_circuit.jpg)
