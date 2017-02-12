@@ -60,6 +60,12 @@ This CGRAM custom character is then written to the (unseen) display address of 0
 Remember that the right hand 7segement temp (tm**P**) display is also driven by address 0x8C, so the above action would result in this 7segement being off.  
 If you then wanted to change either of the hour values you would write a new matrix map into a CGRAM address space and then update the display by copying this CGRAM custom char to the DDRAM address.  
   
+  
+### Rapidly flickering display after Arduino code upload.  
+Sometimes after uploading code my display shows a mess of rapidly flickering Icons.  
+I haven't worked out why, but this happens a reset of the Arduino normally fixes - or just reload the code again.
+
+  
 
 
 
