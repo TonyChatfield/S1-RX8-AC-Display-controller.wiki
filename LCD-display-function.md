@@ -62,8 +62,8 @@ If you then wanted to change either of the hour values you would write a new mat
   
   
 ### Rapidly flickering display after Arduino code upload.  
-Sometimes after uploading code my display shows a mess of rapidly flickering Icons.  
-I haven't worked out why, but this happens a reset of the Arduino normally fixes - or just reload the code again.
+Sometimes after uploading code, my display shows a mess of rapidly flickering Icons.  
+I haven't worked out exactly why, but if this happens a hard reset of the Arduino should resolve it.
 
   
 
