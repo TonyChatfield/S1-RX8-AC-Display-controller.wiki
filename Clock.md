@@ -6,9 +6,6 @@ Both options for rtc.adjust(DateTime) have been commented out as a default, as I
 My fix is to uncomment the 'adjust' line, load the code once to set the time-clock, then comment out and load again. 
 Once the clock has been set correctly there is no need to repeatedly adjust it, however you may not have the same issue and you can include\exclude as you desire.  
 
-Currently there is no function to change time once uploaded, so for DST changes you will need to reload the code.
-This is the first priority for the configMenu.
-  
 Keeping track of time (+/- a few seconds) makes it easier for us to manage display updates,  
 Hour and Temp displays share the same CGRam and we also use minute change as a refresh trigger.  
 Initially calculateTime() was querying the time clock on every cycle but that takes over a millisecond, so we now save the result and refresh occasionally based on tempTimeCycle.  
