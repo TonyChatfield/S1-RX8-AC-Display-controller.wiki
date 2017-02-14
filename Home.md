@@ -18,7 +18,8 @@ Once there is a dimming solution I will provide details for PCB pcb or Arduino p
   
 * Display and switch panel connection details are in the wiki, but there is currently no supporting documentation for the other connections\wiring.
 
-* There is currently no option to display ambient temperature in Fahrenheit, but it's on the list and the menu selection already exists.
+* There is currently no option to display ambient temperature in Fahrenheit, but it's on the list.  
+While the menu selection exists it only changes the icon and AMB is only shown in C.
   
 * There is no support for concurrent button presses. Any OEM A\C functions that rely on multiple button presses need to be identified, so we can deliver these via the configuration menu.  
   
