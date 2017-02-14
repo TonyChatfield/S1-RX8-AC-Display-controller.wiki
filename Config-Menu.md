@@ -5,7 +5,7 @@ Rotate through the menu via the fan up\down control.
 You can also exist the menu via a long push of the 'Push Off' button.
 
 ### Ambient 'Temp C or F'
-Push the 'Push Auto button to toggle between the 2 options, the F option currently only changes the icon as ambient temerature is currently only calculated in C, this will be resolved sometime soon(ish).
+Push the 'Push Auto button to toggle between the 2 options, the F option only changes the icon as ambient temperature is currently only calculated in C, this will be resolved sometime soon(ish).
 
 ### Displayed time '24/12 Hour'
 Push the 'Push Auto button to toggle between the 2 options, the selected option is displayed on the right hand side of the screen but is not applied to the clock until you exit the menu.  
