@@ -11,6 +11,7 @@ Hour and Temp displays share the same CGRam and we also use minute change as a r
 Initially calculateTime() was querying the time clock on every cycle but that takes over a millisecond, so we now save the result and refresh occasionally based on tempTimeCycle.  
 A more robust solution may be DS3231's alarm2 set to trigger 'on the minute' which effectively provides a tick every minute via a hardware interrupt.  
 If we see some sort of android integration, then the DS3231 'on the minute' and androids ACTION_TIME_TICK would give us a similar structure to work with. So spend a few more cents and pick up a DS3231.  
+I am also considering moving the 12\24 time format to the rtc.
   
 rtc library courtesy of the Adafruit team.  
 [Adafruit RTC library](https://github.com/adafruit/RTClib)
