@@ -1,4 +1,4 @@
-The A\C amplifier returns a continuous messages stream of 6 x 9bit bytes, with about 6mS between these transmissions.  
+The A\C amplifier returns a continuous messages stream of 6 x 8bit bytes, with about 6mS between these transmissions.  
 We do not wait for as full message, instead looping until we have all 6 bytes;  
 Then if there has been any change in data the message is processed.  
 As there is no end of message delineator we look for known start of message values and reset\re-index when they are encountered,  
@@ -9,18 +9,17 @@ but there are exceptions and I have not reliably translated all bit changes.
 The icons appear to be on a bit basis, with some of this not being necessary, as we can draw a number of logical conclusions during processing.  
  
 Byte 0 indicates the on\off state and the Normal\AMB function  
-Off = 0x00F  
-On = 0x10D  
-AMB = 0x10E  
+Off = 0x0F  
+On = 0x0D  
+AMB = 0x0E  
 
-For other bytes the ‘off’ state is 0x0FF – 0 1111 1111  
+For other bytes the ‘off’ state is 0xFF – 1111 1111  
 As a result during acAmp power up some icons (mainly mode) can flicker and to prevent this we reference Byte[4], with a value of 0xFF flagging the acAmp as off.  
 
-Note: The last byte is crc\checksum, it is not deciphered and not currently utilized.  
+Note: The last byte is crc\checksum, it is not currently referenced\utilized.  
 
 ### Byte[0]  
-***1 0000 0000***   1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000 1 0000 0000   
-bit[8]  On\Off  
+***0000 0000***   0000 0000   0000 0000   0000 0000   0000 0000   0000 0000   
   
 High nybble always 0  
 
@@ -31,8 +30,7 @@ Bit[1] AMB mode = On, always the opposite of bit[0]
 Bit[0] Normal operation = On, always the opposite of bit[1]  
   
 ### Byte[1] 
-1 0000 0000   ***1 0000 0000***   1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000  
-bit[8]  Always off  
+0000 0000   ***0000 0000***   0000 0000   0000 0000   0000 0000   0000 0000  
   
 High nybble  
 bit[7] Always on
@@ -44,8 +42,7 @@ Low nibble
 bit[3]-bit[0] A binary number; the most significant character of the temp seven segment display.  
   
 ### Byte[2]
-1 0000 0000   1 0000 0000   ***1 0000 0000***   1 0000 0000   1 0000 0000   1 0000 0000   
-bit[8]  Not deciphered  
+0000 0000   0000 0000   ***0000 0000***   0000 0000   0000 0000   0000 0000  
   
 High nybble  
 bit[7] Always on  
@@ -56,8 +53,7 @@ Low nybble
 bit[3]-bit[0] a binary number, the middle character of the temp seven segment display.  
   
 ### Byte[3]  
-1 0000 0000   1 0000 0000   1 0000 0000   ***1 0000 0000***   1 0000 0000   1 0000 0000  
-bit[8]  Not deciphered, appears A\C related  
+0000 0000   0000 0000   0000 0000   ***0000 0000***   0000 0000   0000 0000  
   
 High nybble  
 bit[7] Always on  
@@ -70,8 +66,7 @@ bit[3]-bit[0] a binary number, the least significant character of the temp seven
   
 
 ### Byte[4]  
-1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000   ***1 0000 0000***   1 0000 0000   
-bit[8]  not deciphered  
+0000 0000   0000 0000   0000 0000   0000 0000   ***0000 0000***   0000 0000   
   
 High nybble
 bit[7] Always on  
@@ -86,8 +81,8 @@ bit[1]-bit[0] Mode Icons. The demist icon is also dependent on bit[6]
    
    
 ### Byte[5]
-1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000   1 0000 0000   ***1 0000 0000***  
-CRC or checksum. 
+0000 0000   0000 0000   0000 0000   0000 0000   0000 0000   ***0000 0000***  
+Checksum. 
   
 
   
