@@ -54,6 +54,7 @@ h**H** = DDRAM address 0x8C, driven by CGRAM column 0x08
 **T**mp = DDRAM address 0x8C, driven by CGRAM column 0x01  
 t**M**p = DDRAM address 0x8D, driven by CGRAM column 0x04  
 tm**P** = DDRAM address 0x8D, driven by CGRAM column 0x02
+
 As each of the 7segment display characters references a separate column in the matrix, you could utilize 1 CGRAM char map for all 5 of the 7segment displays, by copying the char map to both 0x8C and 0x8D.  
 EG; For the ‘hours’ (Hh & hH) segments to read 11, a CGRAM character is created with the column 0x10 row2 and row5 set on, and 0x08 row2 and row5 set on.  
 This CGRAM custom character is then written to the (unseen) display address of 0x8C.  
