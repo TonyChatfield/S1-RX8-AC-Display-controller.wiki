@@ -6,9 +6,9 @@ Behaviour is much like any standard LCD, but it is not exactly the same so read 
 There are 2 pins for controlling display function(s) RS (mode0) and AC mode(1).  
   
 Connectivity is a standard SPI interface, MSBfrist, SPI_Mode3.  
-Testing the display I have found it stable on the bench with the SPI speed set at 10Meg and it did run faster, but speeds above 10Meg did not result in any overall reduction in Arduino processing time.  
-  
-There are 3 separate methods employed to drive the Chars, Icons and (7)Segments.    
+Max speed for the display processor SPI is 1Meg.
+
+  There are 3 separate methods employed to drive the Chars, Icons and (7)Segments.    
   
 ### Main display DDRAM  
 The 12 main text characters on the display are via DDRAM addresses 0x80 to 0x8B. 
@@ -51,19 +51,19 @@ This utilizes 1 matrix column per character, with the 7 individual segments of t
 The 7segments map as;  
 **H**h = DDRAM address 0x8C, driven by CGRAM column 0x10  
 h**H** = DDRAM address 0x8C, driven by CGRAM column 0x08  
-**T**mp = DDRAM address 0x8D, driven by CGRAM column 0x04  
-t**M**p = DDRAM address 0x8D, driven by CGRAM column 0x02  
-tm**P** = DDRAM address 0x8C, driven by CGRAM column 0x01
+**T**mp = DDRAM address 0x8C, driven by CGRAM column 0x01  
+t**M**p = DDRAM address 0x8D, driven by CGRAM column 0x04  
+tm**P** = DDRAM address 0x8D, driven by CGRAM column 0x02
 As each of the 7segment display characters references a separate column in the matrix, you could utilize 1 CGRAM char map for all 5 of the 7segment displays, by copying the char map to both 0x8C and 0x8D.  
 EG; For the ‘hours’ (Hh & hH) segments to read 11, a CGRAM character is created with the column 0x10 row2 and row5 set on, and 0x08 row2 and row5 set on.  
 This CGRAM custom character is then written to the (unseen) display address of 0x8C.  
-Remember that the right hand 7segement temp (tm**P**) display is also driven by address 0x8C, so the above action would result in this 7segement being off.  
+Remember that the left hand 7segement temp (**T**mp) display is also driven by address 0x8C, so the above action would result in this 7segement being off.  
 If you then wanted to change either of the hour values you would write a new matrix map into a CGRAM address space and then update the display by copying this CGRAM custom char to the DDRAM address.  
   
   
 ### Rapidly flickering display after Arduino code upload.  
 Sometimes after uploading code, my display shows a mess of rapidly flickering Icons.  
-I haven't worked out exactly why, but if this happens a hard reset of the Arduino should resolve it.
+I haven't worked out exactly why, but if this happens a reset of the Arduino should resolve it.
 
   
 
