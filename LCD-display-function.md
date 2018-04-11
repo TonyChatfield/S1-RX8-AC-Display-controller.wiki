@@ -38,7 +38,7 @@ Icon97; Car logo (aircon), PTY, fresh air Arrow, recirculate Arrow, AUTO
 Icon98; fan4, RPT, fan5, A\C, ECO  
 Icon99; not used, Fan base, fan1, fan2, fan3  
 Icon9A; Auto-M, TP, TA, RDM, Full Stop between DDRAM #10 & #11  
-Icon9B; not used, fan7, not used, R/H vertical divider, Full Stop between DDRAM #11 & #12  
+Icon9B; not used, fan7, min/sec prime marks, R/H vertical divider, Full Stop between DDRAM #11 & #12  
 Icon9C; Seated Man, Front Demist, Down\Feet Arrow, not used, not used  
 Icon9D; not used, Temp Decimal, Face Arrow, fan6, mid display colon
   
